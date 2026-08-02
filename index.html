@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Isobar — Weather Dashboard</title>
+<meta name="description" content="A real-time weather dashboard with city search, forecast graphs, and a responsive UI." />
+
+<!--
+  ============================================================================
+  index.html — the site's single HTML page (this is a "single-page app":
+  one HTML file, React swaps content in and out of #root as the user
+  interacts, so there's no server-side page navigation to configure).
+
+  Project layout:
+    index.html          <- this file: page shell + all <script>/<link> tags
+    css/styles.css       <- all custom styling (Bootstrap handles the rest)
+    js/app.js             <- the React application
+  ============================================================================
+-->
+
+<!-- Bootstrap CSS: grid system, cards, forms, buttons, spinners -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts: display face for headings/temperature, mono face for
+     instrument-style stat readouts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Our own styles, layered on top of Bootstrap -->
+<link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Background decoration: static, never changes, so it lives in plain
+     HTML rather than being rendered by React. -->
+<div class="isobars" aria-hidden="true">
+  <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,100 Q200,40 400,100 T800,100" stroke="#5b8dbe" stroke-width="1.5" fill="none"/>
+    <path d="M0,180 Q200,120 400,180 T800,180" stroke="#5b8dbe" stroke-width="1.5" fill="none"/>
+    <path d="M0,260 Q200,320 400,260 T800,260" stroke="#f4a340" stroke-width="1.5" fill="none"/>
+    <path d="M0,340 Q200,280 400,340 T800,340" stroke="#5b8dbe" stroke-width="1.5" fill="none"/>
+    <path d="M0,420 Q200,480 400,420 T800,420" stroke="#5b8dbe" stroke-width="1.5" fill="none"/>
+  </svg>
+</div>
+
+<!-- React mounts the whole app into this single div -->
+<div id="root"></div>
+
+<!-- React 18 (UMD build, works with a plain <script> tag, no bundler) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<!-- Babel Standalone: compiles our JSX (js/app.js) to plain JS in-browser.
+     Fine for a small site like this; a larger production app would
+     precompile with Vite/CRA instead of shipping Babel to every visitor. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.0/babel.min.js"></script>
+<!-- Chart.js: draws the temperature-over-time line graph -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- Bootstrap's JS bundle (Popper + Bootstrap) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+<!-- Our React app. type="text/babel" tells Babel Standalone (loaded above)
+     to compile this file's JSX before the browser runs it. data-type
+     module isn't needed here since Babel handles the transform. -->
+<script type="text/babel" src="js/app.js"></script>
+
+</body>
+</html>

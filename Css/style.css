@@ -1,0 +1,127 @@
+/* ============================================================================
+   styles.css — custom theme layered on top of Bootstrap.
+   Bootstrap (loaded in index.html, with data-bs-theme="dark" on <html>)
+   supplies the grid, cards, form controls, and dark base colors. Everything
+   below just re-skins it with the "dusk sky + amber sun" palette and adds
+   the handful of elements Bootstrap doesn't have an opinion about (the
+   background texture, the big temperature display, mono stat readouts).
+   ============================================================================ */
+
+:root{
+  /* ----- Color tokens ------------------------------------------------- */
+  --sky-deep:  #0b1a30;   /* page background, darkest */
+  --sky-mid:   #142c4d;   /* card background */
+  --sky-line:  #24405f;   /* borders / hairlines */
+  --cloud-dim: #a7b6cc;   /* secondary text */
+  --sun:       #f4a340;   /* accent: temperature, highlights */
+  --rain:      #5b8dbe;   /* accent: secondary data (humidity/wind) */
+
+  /* ----- Type tokens ---------------------------------------------------- */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+body{
+  background: linear-gradient(180deg, var(--sky-deep) 0%, #0e2138 60%, var(--sky-deep) 100%);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* ----- Signature background element: faint drifting "isobar" contour
+   lines, like a pressure map, sitting behind the whole UI. ---------------- */
+.isobars{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: .16;
+  pointer-events: none;
+}
+.isobars svg{
+  width: 140%;
+  height: 140%;
+  animation: driftIsobars 60s linear infinite;
+}
+@keyframes driftIsobars{
+  from{ transform: translate(-5%, -5%); }
+  to{ transform: translate(-15%, -10%); }
+}
+/* Respect users who've asked their OS/browser to reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .isobars svg{ animation: none; }
+}
+
+/* ----- Brand / header --------------------------------------------------- */
+.brand{
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.brand .dot{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+  display: inline-block;
+}
+
+/* ----- Card variants ----------------------------------------------------
+   Bootstrap's .card is generic; these two variants apply our palette
+   instead of the default Bootstrap dark-card gray. */
+.card-sky{
+  background: var(--sky-mid) !important;
+  border-color: var(--sky-line) !important;
+  border-radius: 14px;
+}
+.card-sky-soft{
+  background: rgba(255, 255, 255, .03) !important;
+  border-color: var(--sky-line) !important;
+  border-radius: 10px;
+}
+
+/* ----- Typography helpers ------------------------------------------------ */
+.temp-display{
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: .9;
+  font-weight: 700;
+  color: var(--sun);
+}
+.city-display{
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.mono{ font-family: var(--font-mono); }
+.text-rain{ color: var(--rain) !important; }
+.text-cloud-dim{ color: var(--cloud-dim) !important; }
+
+/* ----- Buttons & form controls ------------------------------------------- */
+.btn-sun{
+  background: var(--sun);
+  border-color: var(--sun);
+  color: #1a1206;
+  font-weight: 600;
+}
+.btn-sun:hover{
+  background: #f0993a;
+  border-color: #f0993a;
+  color: #1a1206;
+}
+.form-control:focus{
+  border-color: var(--sun);
+  box-shadow: 0 0 0 .2rem rgba(244, 163, 64, .2);
+}
+
+/* ----- Chart container ---------------------------------------------------
+   Chart.js needs an explicitly-sized parent to size its canvas correctly
+   (especially with maintainAspectRatio: false, used in app.js). */
+.chart-holder{
+  position: relative;
+  height: 260px;
+}
+
+/* ----- Responsive tweaks -------------------------------------------------- */
+@media (max-width: 576px){
+  .temp-display{ font-size: 3rem; }
+}
